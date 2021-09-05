@@ -140,11 +140,11 @@ void Update()
 HWND Get()
 ```
 
-###
+### GetPoiner
 Данная функция возвращает ссылку на дескриптор данного окна
 
 ```c++
-HWND* Get()
+HWND* GetPointer()
 ```
 
 ### CreateDefaultWindow
