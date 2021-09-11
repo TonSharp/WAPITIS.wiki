@@ -8,11 +8,11 @@
  - [ ] Добавить поддержку OpenGL
 
 Быстрый доступ:
-- [Структуры](#Структуры)
+- [Структуры](#Structures)
 - [Классы](#Classes)
 - [Функции](#Functions)
 
-# Структуры
+# Structures
 
 - [CallbackArgs](#CallbackArgs)
 - [MainArgs](#MainArgs)
