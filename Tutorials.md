@@ -10,11 +10,6 @@ int _main_(MainArgs args)
 {
   return 0;
 }
-
-int _callback_(CallbackArgs args)
-{
-  return 0;
-}
 ```
 
 Подключаем библиотеку для использования всех возможностей фреймворка: 
@@ -28,19 +23,22 @@ wstring szMainClass = L"MainClass 2"; //Модификатор L перед ст
 wstring szTitle = L"Laba 2";
 ```
 
-Инициализируем и создаём класс, используя конструктор, который сразу регистрирует класс при создании:
-```c++
-Class* wc = new Class(szMainClass, args.WindowProc, args.hInstance);
-```
-
 Создаём и инициализируем экземпляр окна:
 ```c++
-Window* wnd = new Window(szTitle, args.nCmdShow);
+Window* wnd = new Window(szTitle, &szMainClass, args.nCmdShow);
 ```
 
-Создаём и сразу отображаем окно по умолчанию:
+Создадим функцию обработки сообщений, которая будет обрабатывать наше главное окно (согласно документации функция должна иметь возвращаемый тип `int` а также иметь единственный аргумент `CallbackArgs`; функция также должна быть объявлена до `_main_`):
 ```c++
-wnd->CreateDefaultWindow(wc);
+int MainCallback(CallbackArgs args)
+{
+  return 1; //1 обозначает завершение необработанного сообщения
+}
+```
+
+Создаём и сразу отображаем окно по умолчанию, в качестве аргументов указываем родителя (у нас его нет, так что NULL) и только что созданный класс обработки сообщений:
+```c++
+wnd->CreateDefaultWindow(NULL, MainCallback);
 ```
 
 ***
@@ -54,18 +52,18 @@ wnd->CreateDefaultWindow(wc);
 wstring szMainClass = L"MainClass 2";
 wstring szTitle = L"Laba 2";
 
+int MainCallback(CallbackArgs);
+
 int _main_(MainArgs args)
 {
-  Class* wc = new Class(szMainClass, args.WindowProc, args.hInstance);
-  Window* wnd = new Window(szTitle, args.nCmdShow);
-
-  wnd->CreateDefaultWindow(wc);
+  Window* wnd = new Window(szTitle, &szMainClass, args);
+  wnd->CreateDefaultWindow(NULL, MainCallback);
 
   return 0;
 }
 
-int _callback_(CallbackArgs args)
+int MainCallback(CallbackArgs args)
 {
-  return 0;
+  return 1;
 }
 ```
