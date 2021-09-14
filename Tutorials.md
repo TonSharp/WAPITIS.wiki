@@ -2,6 +2,7 @@
 
 - [Quick Start](#Quick-start)
 - [UI Tutorial](#UI-Tutorial)
+- [Menu Tutorial](#Menu-Tutorial)
 
 # Quick Start
 
@@ -46,9 +47,7 @@ int MainCallback(CallbackArgs args)
 wnd->CreateDefaultWindow(NULL, MainCallback);
 ```
 
-***
-
-Получаем следующий код:
+## Готовый код
 
 ```c++
 #pragma once
@@ -72,6 +71,8 @@ int MainCallback(CallbackArgs args)
   return 1;
 }
 ```
+
+[Наверх](#quick-start)
 
 # UI Tutorial
 В данном примере мы разберем создание пользовательского интерфейса на примере третьей лабораторной работы пятого варианта.
