@@ -123,15 +123,15 @@ RadioButton* SecondRadio;
 Проинициализируем все элементы в `_main_` (обязательно после создания окна):
 
 ```c++
-FirstList = new ComboBox(L"1", wnd->Get(), 0, args.hInstance, 0);
-SecondList = new ComboBox(L"1", *wnd, 0, args.hInstance, 0);
+FirstList = new ComboBox(L"1", wnd, args.hInstance);
+SecondList = new ComboBox(L"1", wnd, args.hInstance);
 
-FirstRadio = new RadioButton(L"Список 1", *wnd, 0, args.hInstance, 0);
-SecondRadio = new RadioButton(L"Список 2", *wnd, 0, args.hInstance, 0);
+FirstRadio = new RadioButton(L"Список 1", wnd, args.hInstance);
+SecondRadio = new RadioButton(L"Список 2", wnd, args.hInstance);
 
-AddButton = new Button(L"Добавить", *wnd, 1000, args.hInstance, 0);
+AddButton = new Button(L"Добавить", wnd, args.hInstance);
 
-list = new ListBox(L"", *wnd, 1500, args.hInstance, 0);
+list = new ListBox(L"", wnd, args.hInstance);
 ```
 
 Создадим все элементы:
@@ -234,15 +234,15 @@ int _main_(MainArgs args)
   wnd = new Window(szTitle, &szMainClass, args);
   wnd->CreateCustomWindow(NULL, WS_OVERLAPPEDWINDOW, { 10, 10 }, { 300, 300 }, NULL, NULL, NULL, MainCallback);
 
-  FirstList = new ComboBox(L"1", wnd->Get(), 0, args.hInstance, 0);
-  SecondList = new ComboBox(L"1", *wnd, 0, args.hInstance, 0);
+  FirstList = new ComboBox(L"1", wnd, args.hInstance);
+  SecondList = new ComboBox(L"1", wnd, args.hInstance);
 
-  FirstRadio = new RadioButton(L"Список 1", *wnd, 0, args.hInstance, 0);
-  SecondRadio = new RadioButton(L"Список 2", *wnd, 0, args.hInstance, 0);
+  FirstRadio = new RadioButton(L"Список 1", wnd, args.hInstance);
+  SecondRadio = new RadioButton(L"Список 2", wnd, args.hInstance);
 
-  AddButton = new Button(L"Добавить", *wnd, 1000, args.hInstance, 0);
+  AddButton = new Button(L"Добавить", wnd, args.hInstance);
 
-  list = new ListBox(L"", *wnd, 1500, args.hInstance, 0);
+  list = new ListBox(L"", wnd, args.hInstance);
 
   FirstList->Create(DROPDOWN, { 10, 10 }, { 270, 100 });
   SecondList->Create(DROPDOWN, { 10, 40 }, { 270, 100 });
