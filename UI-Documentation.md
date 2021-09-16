@@ -22,9 +22,9 @@ UI элементы призваны упростить создание и ра
 Это базовый класс для всех создаваемых элементов, который содержит ряд функций
 
 ## Constructor
-В качестве аргументов принимает текст, дескриптор родительского окна, уникальный идентификатор id, `hInstance` приложения и параметр `LPVOID` (**Примечание:** Уникальным идентификатором должно быть число, не меньшее 1000, и быть уникальным для каждого созданного вами объекта)
+В качестве аргументов принимает текст, дескриптор родительского окна и `hInstance` приложения.
 ```c++
-UI(wstring text, HWND parent, int id, HINSTANCE hInstance, LPVOID lParam)
+UI(wstring text, HWND parent, HINSTANCE hInstance)
 ```
 
 ## Create
@@ -37,6 +37,24 @@ virtual void Create(DWORD style, Transform pos, Transform size)
 Проверяет, был ли сделан ПКМ по элементу для вызова контекстного меню. В качестве аргументов принимает структуру CallbackArgs. Если щелчок был сделан, возвращает `true`, иначе `false`. Для правильной работы вызывается только из функции обработки сообщений.
 ```c++
 bool IsContextMenu(CallbackArgs args)
+```
+
+## AddVScroll
+Добавляет возможность вертикальной прокрутки контента. В случае вертикального переполнения элемента, появляется вертикальная полоса прокрутки (работает не со всеми элементами).
+```c++
+virtual void AddVScroll()
+```
+
+## AddHScroll
+То же, что и [`AddVScroll`](#AddVScroll), только с горизонтальной прокруткой.
+```c++
+virtual void AddHScroll()
+```
+
+## SetText
+Устанавливает переданный аргументом текст элемента.
+```c++
+virtual void SetText(wstring text)
 ```
 
 ## Get
@@ -110,6 +128,12 @@ virtual bool IsClicked(WPARAM wParam, UINT msg)
 ## Create
 Аналогичен [`UI`](#UI).
 
+## DisableNOScroll
+Если на элементе присутствуют полосы прокрутки, то они не будут скрываться, даже в случае, если контент не переполняет элемент.
+```c++
+void DisableNOScroll()
+```
+
 ## AddElement
 Метод добавляет указанную строку в конец списка.
 ```c++
@@ -120,6 +144,30 @@ void AddElement(wstring str)
 Метод добавляет вектор строк в конец списка.
 ```c++
 void AddRange(vector<wstring> data)
+```
+
+## RemoveElementByIndex
+Метод удаляет элемент из списка по его индексу.
+```c++
+void RemoveElementByIndex(int index)
+```
+
+## RemoveSelectedElement
+Метод удаляет текущий выделенный элемент.
+```c++
+void RemoveSelectedElement()
+```
+
+## Clear
+Метод полностью очищает список
+```c++
+void Clear()
+```
+
+## GetCount
+Метод возвращает общее число элементов.
+```c++
+int GetCount()
 ```
 
 ## GetSelectedIndex
@@ -134,59 +182,109 @@ int GetSelectedIndex()
 wstring GetStringByIndex(int index)
 ```
 
-## GetSelectedString
+## GetSelectedText
 Метод возвращает текущую выбранную строку списка.
 ```c++
-wstring GetSelectedString()
+wstring GetSelectedText()
 ```
 
-## SelectElement
+## SelectItem
 Метод устанавливает текущий выбранный элемент на элемент с индексом, указанным в аргументе функции.
 ```c++
-void SelectElement(int index)
+void SelectItem(int index)
+```
+
+## IsSelectChanged
+Метод проверяет, был ли изменен выбор элемента, и, если да, возвращает `true`, иначе `false`.
+```c++
+bool IsSelectChanged(CallbackArgs args)
+```
+
+## IsDoubleClick
+Метод проверяет, был ли сделан двойной щелчок мыши по элементу, и, если был, возвращает `true`, иначе `false`.
+```c++
+bool IsDoubleClick(CallbackArgs args)
 ```
 
 # ListBox
-Список, содержащий строки.
+Список, содержащий строки. Повторяет функционал [`ComboBox`](#ComboBox).
 
-## Constructor
-Аналогичен [`UI`](#UI)
-
-## Create
-Аналогичен [`UI`](#UI)
-
-## AddElement
-Метод добавляет указанную строку в конце списка.
+## SelectItems
+Если список является мультивыбираемым, то данный метод выбирает диапазон элементов от начального до полследнего.
 ```c++
-void AddElement(wstring str)
-```
-
-## RemoveElementByIndex
-Метод удаляет элемент из списка с индексом, указанным в аргументе функции
-```с++
-void RemoveElementByIndex(int index)
-```
-
-## RemoveSelectedElement
-Метод удаляет текущий выбранный элемент списка.
-```c++
-void RemoveSelectedElement()
-```
-
-## GetSeleectedIndex
-Метод возвращает индекс текущего выбранного элемента списка.
-```c++
-int GetSelectedIndex()
-```
-
-## IsLeftDoubleClick
-Метод осуществляет проверку на двойной щелчок мыши по элементу списка, и, если такой был произведен, возвращает `true`, иначе `false`. Метод вызывается из функции обработки сообщений.
-```c++
-bool IsLeftDoubleClick(CallbackArgs args)
+void SelectItems(int startIndex, int endIndex)
 ```
 
 # Input
 Поле для ввода текста. Аналогично [`UI`](#UI).
+
+## LimitText
+Метод устанавливает ограничение по длине текста.
+```c++
+void LimitText(int maxCount)
+```
+
+## MultiLine
+Метод делает поле многострочным.
+```c++
+void MultiLine()
+```
+
+## (Left/Center/Right)Align
+Метод устанавливает выравнивание текста.
+```c++
+void LeftAlign()
+void CenterAlign()
+void RightAligin()
+```
+
+## Lowercase
+Метод устанавливает стиль. Все вводимые символы будут в нижнем регистре.
+```c++
+void Lowercase()
+```
+
+## Uppercase
+Метод устанавливает стиль. Все вводимые символы будут в верхнем регистре.
+```c++
+void Uppercase()
+```
+
+## Number
+Метод устанавливает стиль. Позволяет вводить только цифры.
+```c++
+void Number()
+```
+
+## Password
+Данный метод устанавливает стиль. Все вводимые символы будут скрыты за `*`.
+```c++
+void Password()
+```
+
+## ReadOnly
+Данный метод устанавливает стиль. Ввод в поле запрещен.
+```c++
+void ReadOnly()
+```
+
+## GetLine
+Данный метод возвращает строку по ее номеру.
+```c++
+wstring GetLine(int line)
+```
+
+## GetLinesCount
+Данный метод возвращает число всех строк поля для ввода.
+```c++
+int GetLinesCount()
+```
+
+## IsChanged
+Данный метод определяет, были ли внесены изменения в поле, и, если да, возвращает `true`, иначе `false`.
+```c++
+bool IsChaged(CallbackArgs args)
+```
 
 # UI Styles
 _Этот раздел пока пуст(_
