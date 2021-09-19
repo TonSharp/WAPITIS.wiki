@@ -1,4 +1,4 @@
-Вы попали на __Open WAPI wiki__! Тут представлено описание фреймворка, его структур, классов и элементов.
+Вы попали на __WAPITIS wiki__! Тут представлено описание фреймворка, его структур, классов и элементов.
 #### Быстрое перемещение:
 - [Как работать с фреймворком](https://github.com/TonSharp/OpenWAPI/wiki/How-it-works)
 - [Описание Структур и Классов](https://github.com/TonSharp/OpenWAPI/wiki/Base-Documentation)
