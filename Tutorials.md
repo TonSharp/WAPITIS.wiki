@@ -242,7 +242,7 @@ int _main_(MainArgs args)
 
   AddButton = new Button(L"Добавить", wnd, args.hInstance);
 
-  list = new ListBox(L"", wnd, args.hInstance);
+  list = new ListBox(L"", wnd, args.hInstance, false);
 
   FirstList->Create(DROPDOWN, { 10, 10 }, { 270, 100 });
   SecondList->Create(DROPDOWN, { 10, 40 }, { 270, 100 });
@@ -319,7 +319,7 @@ int _main_(MainArgs args)
   wnd->CreateDefaultWindow(NULL, MainCallback);
   wnd->SetBackgroundColor(RGB(100, 100, 100));
 
-  list = new ListBox(L"", *wnd, 5000, args.hInstance, NULL);
+  list = new ListBox(L"", *wnd, args.hInstance, false);
   list->Create(BORDER, { 10, 10 }, { 500, 500 });
 }
 ```
@@ -452,7 +452,7 @@ int _main_(MainArgs args)
   wnd->CreateDefaultWindow(NULL, MainCallback);
   wnd->SetBackgroundColor(RGB(100, 100, 100));
 
-  list = new ListBox(L"", *wnd, 5000, args.hInstance, NULL);
+  list = new ListBox(L"", *wnd, args.hInstance, false);
   list->Create(BORDER, { 10, 10 }, { 500, 500 });
 
   mainMenu = new Menu(L"Main", false, 500);
