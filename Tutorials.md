@@ -190,10 +190,10 @@ int MainCallback(CallbackArgs args)
   if (AddButton && AddButton->IsClicked(args)) //Если кнопка существует и была нажата
   {
     if (FirstRadio->IsChecked()) //Если выбрана первая радиокнопка
-      list->AddElement(FirstList->GetSelectedString()); //Добавляем в нижний список текущий выбранный элемент из первого списка
+      list->AddElement(FirstList->GetSelectedText()); //Добавляем в нижний список текущий выбранный элемент из первого списка
 
     else if(SecondRadio->IsChecked()) //Иначе если вторая радиокнопка выбрана
-      list->AddElement(SecondList->GetSelectedString()); //Добавляем в нижний список текущий выбранный элемент из второго списка
+      list->AddElement(SecondList->GetSelectedText()); //Добавляем в нижний список текущий выбранный элемент из второго списка
   }
 
   return 1;
@@ -273,10 +273,10 @@ int MainCallback(CallbackArgs args)
   if (AddButton && AddButton->IsClicked(args))
   {
     if (FirstRadio->IsChecked())
-      list->AddElement(FirstList->GetSelectedString());
+      list->AddElement(FirstList->GetSelectedText());
 
     else if(SecondRadio->IsChecked())
-      list->AddElement(SecondList->GetSelectedString());
+      list->AddElement(SecondList->GetSelectedText());
   }
 
   if (list && list->IsLeftDoubleClick(args))
