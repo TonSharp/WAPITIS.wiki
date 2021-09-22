@@ -131,7 +131,7 @@ SecondRadio = new RadioButton(L"Список 2", wnd, args.hInstance);
 
 AddButton = new Button(L"Добавить", wnd, args.hInstance);
 
-list = new ListBox(L"", wnd, args.hInstance);
+list = new ListBox(L"", wnd, args.hInstance, false);
 ```
 
 Создадим все элементы:
