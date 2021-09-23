@@ -20,7 +20,7 @@ int _main_(MainArgs args)
 
 Подключаем библиотеку для использования всех возможностей фреймворка: 
 ```c++
-#include "libs.h"
+#include "libs.hpp"
 ```
 
 Создаём две глобальные переменные: одну для хранения названия класса, вторую для хранения заголовка окна. Будем использовать переменные типа wstring для корректного отображения русских символов:
@@ -51,7 +51,7 @@ wnd->CreateDefaultWindow(NULL, MainCallback);
 
 ```c++
 #pragma once
-#include "libs.h"
+#include "libs.hpp"
 
 wstring szMainClass = L"MainClass 2";
 wstring szTitle = L"Laba 2";
@@ -82,7 +82,7 @@ int MainCallback(CallbackArgs args)
 
 ```c++
 #pragma once
-#include "libs.h"
+#include "libs.hpp"
 
 wstring szMainClass = L"MainClass";
 wstring szTitle = L"Laba 3";
@@ -212,7 +212,7 @@ if (list && list->IsDoubleClick(args)) //Если нижний список су
 
 ```c++
 #pragma once
-#include "libs.h"
+#include "libs.hpp"
 
 wstring szMainClass = L"MainClass";
 wstring szTitle = L"Laba 3";
@@ -433,7 +433,7 @@ if (mainMenu->IsClicked(args, 0, 3)) //Если был нажат четверт
 
 ```c++
 #pragma once
-#include "libs.h"
+#include "libs.hpp"
 
 wstring szMainClass = L"MainClass";
 wstring szTitle = L"Laba 5";
