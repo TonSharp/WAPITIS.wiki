@@ -253,13 +253,14 @@ int _main_(MainArgs args)
 
   AddButton->Create(NULL, { 10, 100 }, { 270, 30 });
 
-  list->Create(BORDER | VSCROLL, { 10, 140 }, { 270, 120 });
+  list->Create(BORDER, { 10, 140 }, { 270, 120 }, false);
+  list->AddVScroll();
 
   FirstList->AddElement(L"FIRST");
   SecondList->AddElement(L"SECOND");
 
-  FirstList->SelectElement(0);
-  SecondList->SelectElement(0);
+  FirstList->SelectItem(0);
+  SecondList->SelectItem(0);
 
   FirstRadio->SetCheck(TRUE);
 
