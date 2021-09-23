@@ -146,7 +146,8 @@ SecondRadio->Create(BORDER, {180, 70}, {100, 20});
 
 AddButton->Create(NULL, { 10, 100 }, { 270, 30 });
 
-list->Create(BORDER | VSCROLL, { 10, 140 }, { 270, 120 }); //VSCROLL обозначает, что элемент будет иметь вертикальную полосу прокрутки
+list->Create(BORDER, { 10, 140 }, { 270, 120 });
+list->AddVScroll(); //VSCROLL обозначает, что элемент будет иметь вертикальную полосу прокрутки
 ```
 
 Для примера добавим по одному элементу в каждый список, для этого:
@@ -203,7 +204,7 @@ int MainCallback(CallbackArgs args)
 Осталось добавить возможность удаления элементов из нижнего списка по двойному щелчку левой кнопки мыши:
 
 ```c++
-if (list && list->IsLeftDoubleClick(args)) //Если нижний список существует и был выполнен двойной щелчок левой кнопкой мыши
+if (list && list->IsDoubleClick(args)) //Если нижний список существует и был выполнен двойной щелчок левой кнопкой мыши
   list->RemoveSelectedElement(); //То удаляем текущий выбранный элемент
 ```
 
@@ -279,7 +280,7 @@ int MainCallback(CallbackArgs args)
       list->AddElement(SecondList->GetSelectedText());
   }
 
-  if (list && list->IsLeftDoubleClick(args))
+  if (list && list->IsDoubleClick(args))
     list->RemoveSelectedElement();
 
   return 1;
