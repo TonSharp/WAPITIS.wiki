@@ -153,15 +153,15 @@ list->AddVScroll(); //VSCROLL обозначает, что элемент буд
 Для примера добавим по одному элементу в каждый список, для этого:
 
 ```c++
-FirstList->AddElement(L"FIRST");
-SecondList->AddElement(L"SECOND");
+FirstList->AddItem(L"FIRST");
+SecondList->AddItem(L"SECOND");
 ```
 
 И сразу выберем их при запуске программы (по умолчанию в выпадающем списке элементы не выбраны):
 
 ```c++
-FirstList->SelectElement(0);
-SecondList->SelectElement(0);
+FirstList->SelectItem(0);
+SecondList->SelectItem(0);
 ```
 
 Сделаем первую радиокнопку активной по умолчанию:
@@ -191,10 +191,10 @@ int MainCallback(CallbackArgs args)
   if (AddButton && AddButton->IsClicked(args)) //Если кнопка существует и была нажата
   {
     if (FirstRadio->IsChecked()) //Если выбрана первая радиокнопка
-      list->AddElement(FirstList->GetSelectedText()); //Добавляем в нижний список текущий выбранный элемент из первого списка
+      list->AddItem(FirstList->GetSelectedText()); //Добавляем в нижний список текущий выбранный элемент из первого списка
 
     else if(SecondRadio->IsChecked()) //Иначе если вторая радиокнопка выбрана
-      list->AddElement(SecondList->GetSelectedText()); //Добавляем в нижний список текущий выбранный элемент из второго списка
+      list->AddItem(SecondList->GetSelectedText()); //Добавляем в нижний список текущий выбранный элемент из второго списка
   }
 
   return 1;
@@ -205,7 +205,7 @@ int MainCallback(CallbackArgs args)
 
 ```c++
 if (list && list->IsDoubleClick(args)) //Если нижний список существует и был выполнен двойной щелчок левой кнопкой мыши
-  list->RemoveSelectedElement(); //То удаляем текущий выбранный элемент
+  list->RemoveSelectedItems(); //То удаляем текущий выбранный элемент
 ```
 
 ## Готовый код
@@ -256,8 +256,8 @@ int _main_(MainArgs args)
   list->Create(BORDER, { 10, 140 }, { 270, 120 }, false);
   list->AddVScroll();
 
-  FirstList->AddElement(L"FIRST");
-  SecondList->AddElement(L"SECOND");
+  FirstList->AddItem(L"FIRST");
+  SecondList->AddItem(L"SECOND");
 
   FirstList->SelectItem(0);
   SecondList->SelectItem(0);
@@ -275,14 +275,14 @@ int MainCallback(CallbackArgs args)
   if (AddButton && AddButton->IsClicked(args))
   {
     if (FirstRadio->IsChecked())
-      list->AddElement(FirstList->GetSelectedText());
+      list->AddItem(FirstList->GetSelectedText());
 
     else if(SecondRadio->IsChecked())
-      list->AddElement(SecondList->GetSelectedText());
+      list->AddItem(SecondList->GetSelectedText());
   }
 
   if (list && list->IsDoubleClick(args))
-    list->RemoveSelectedElement();
+    list->RemoveSelectedItems();
 
   return 1;
 }
