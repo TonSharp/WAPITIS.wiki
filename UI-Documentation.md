@@ -134,10 +134,10 @@ virtual bool IsClicked(WPARAM wParam, UINT msg)
 void DisableNOScroll()
 ```
 
-## AddElement
+## AddItem
 Метод добавляет указанную строку в конец списка.
 ```c++
-void AddElement(wstring str)
+void AddItem(wstring str)
 ```
 
 ## AddRange
@@ -146,16 +146,16 @@ void AddElement(wstring str)
 void AddRange(vector<wstring> data)
 ```
 
-## RemoveElementByIndex
+## RemoveItemByIndex
 Метод удаляет элемент из списка по его индексу.
 ```c++
-void RemoveElementByIndex(int index)
+void RemoveItemByIndex(int index)
 ```
 
-## RemoveSelectedElement
+## RemoveSelectedItem
 Метод удаляет текущий выделенный элемент.
 ```c++
-void RemoveSelectedElement()
+void RemoveSelectedItem()
 ```
 
 ## Clear
