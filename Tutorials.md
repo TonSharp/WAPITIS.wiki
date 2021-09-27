@@ -3,6 +3,7 @@
 - [Quick Start](#Quick-start)
 - [UI Tutorial](#UI-Tutorial)
 - [Menu Tutorial](#Menu-Tutorial)
+- [OpengGL Inintialization](#OpenGL-Initialization)
 
 # Quick Start
 
@@ -78,6 +79,7 @@ int MainCallback(CallbackArgs args)
   return 1;
 }
 ```
+[Вверх](#Quick-start)
 
 # UI Tutorial
 В данном примере мы разберем создание пользовательского интерфейса (в качестве основы возьмем лабораторную работу из университета).
@@ -291,6 +293,7 @@ int MainCallback(CallbackArgs args)
   return 1;
 }
 ```
+[Вверх](#Quick-start)
 
 # Menu Tutorial
 В данном примере мы создадим верхнее и контекстное меню (основываясь на лабораторной работе из университета).
@@ -525,3 +528,206 @@ int MainCallback(CallbackArgs args)
   return 1;
 }
 ```
+[Вверх](#Quick-start)
+
+# OpenGL Initialization
+
+## Первоначальная настройка
+Создадим окно приложения, используя базовый код:
+```c++
+#pragma once
+#include "libs.hpp"
+
+wstring szMainClass = L"MainClass";
+wstring szTitle = L"Title";
+
+Window* wnd;
+
+int MainCallback(CallbackArgs);
+
+int _main_(MainArgs args)
+{
+  wnd = new Window(szTitle, &szMainClass, args);
+  wnd->CreateCustomWindow(0, GL_WINDOW, { 10, 10 }, { 800, 600 }, NULL, NULL, NULL, MainCallback);
+
+return 0;
+}
+
+int MainCallback(CallbackArgs args)
+{
+  if (Closing(args))
+  {
+    Quit();
+  }
+  return 1;
+}
+```
+
+За инициализацию и настройку OpenGL отвечает класс GLContext, создадим указатель на данный класс в глобальных переменных:
+```c++
+GLContext* context;
+```
+
+Создадим функцию-отрисовщик. Данная функция будет осуществлять всю необходимую отрисовку объектов, которые мы создадим:
+```c++
+void MainRenderer()
+{
+  context->ClearBuffers(0); //обязательно очищаем все буферы перед каждой последующей отрисовкой
+  glLoadIdentity(); //сбрасываем также матрицу обзора.
+
+  //вот тут мы будем рисовать
+
+  if(context)                       //эти две строчки будут упрощены в будущем (Если существует контекст)
+    SwapBuffers(context->GetHDC()); //(Мы меняем второй буфер на котором рисовали на главный (отображаем нарисованное))
+}
+```
+
+Создадим экземпляр контекста в `_main_`, после создания окна:
+
+```c++
+wnd->CreateCustomWindow(0, GL_WINDOW, { 10, 10 }, { 800, 600 }, NULL, NULL, NULL, MainCallback); // строчка с нашим созданием окна
+context = new GLContext(wnd, NULL, 16, 16, MainRenderer); //наше главное окно, флаги (NULL), число битов цвета (16), число битов глубины (16)
+```
+
+Для того, что бы иметь возможность обрабатывать каждый кадр при отрисовке, добавим функцию `Update()`:
+```c++
+void Update()
+{
+  context->Render() //будем вызывать отрисовку нашей графики каждый кадр
+  //здесь будет наша логика, данная функция будет вызываться каждый кадр.
+}
+
+Осталось подключить `Update` к центральному обработчику сообщений. Для этого, в `_main_` добавим следующую строку:
+```c++
+UpdateCallback.push_back(Update); //где Update - название нашей функции
+```
+
+## Отрисовка базовых фигур
+
+Отобразим квадрат в центре экрана, для этого воспользуемся функцией главного отрисовщика. Для рисования многоугольников предусмотрена функция `DrawPolygon`, для рисования квадратов по 4 точки каждый - `DrawQuads`, для рисования треугольников по 3 точки каждый - `DrawTriangles`, у всех них одинаковые параметры.
+
+Что бы правильно выставить координаты при рисовании объекта, важно понимать, как они отсчитываются. Начало координат располагается в центре экрана, вверх уходит ось y в положительном направлении до 1, вниз до -1. Вправо уходит ось x до 1, влево до -1, то же самое и с осью z.
+
+Для рисования квадрата воспользуемся функцией главного отрисовщика, а так же методом DrawQuads:
+```c++
+void MainRenderer()
+{
+  context->ClearBuffers(0); //очищаем экран перед отрисовкой
+  glLoadIdentity(); //сбрасывает вид 
+  
+  glTranslatef(0, 0, -3.5); // немного отодвинем квадрат вглубь экрана (-3.5 по z координате)
+
+  DrawQuads( //первым аргументом является вектор всех точек
+    {
+      {-0.5, 0.5, 0}, //первая точка верхняя левая
+      {0.5, 0.5, 0}, //верхняя правая
+      {0.5, -0.5, 0}, //нижняя правая
+      {-0.5, -0.5, 0} //левая нижняя
+    },
+    { 100, 100, 100, 255 } //цвет в формате RGBA (альфа канал в настоящий момент не поддерживается)
+  );
+
+  if(context)           //если контекст существует
+    SwapBuffers(context->HDC()); //меняем буферы
+}
+``` 
+
+## Базовое вращение
+
+Добавим постоянное вращение, для этого создадим глобальную переменную Angle:
+```c++
+int Angle;
+```
+
+Теперь будем увеличивать ее каждый кадр:
+```c++
+void Update()
+{
+  context->Render();
+  Angle+=2;
+}
+```
+
+В функции отрисовщике будем изменять вращение:
+```c++
+void MainRenderer()
+{
+  //тут какой-то код
+  glTranslatef(0, 0, zPos - 3.5); //отодвигаем объекты вглубь
+  glRotatef(Angle, 1, 1, 1); //вращаем на угол Angle по всем осям одинаково (x = 1, y = 1, z = 1)
+  //тут какой-то код
+}
+```
+## Готовый код
+```c++
+#pragma once
+#include "libs.hpp"
+
+
+//Сюда добавляйте свои библиотеки:
+
+wstring szMainClass = L"MainClass";
+wstring szTitle = L"Title";
+
+Window* wnd;
+GLContext* context;
+
+int Angle, zPos;
+
+int MainCallback(CallbackArgs);
+void Update();
+void MainRenderer();
+
+int _main_(MainArgs args)
+{
+  wnd = new Window(szTitle, &szMainClass, args);
+  wnd->CreateCustomWindow(0, GL_WINDOW, { 10, 10 }, { 800, 600 }, NULL, NULL, NULL, MainCallback);
+
+  context = new GLContext(wnd, 0, 16, 16, MainRenderer);  //инициализация графики opengl
+  context->AddAmbienLight({ 255, 255, 255, 255 }); ///пока не работает 
+  glEnable(GL_LIGHT0);
+
+  UpdateCallback.push_back(Update); //чтобы функция вызывалась каждую перерисовку кадра
+
+  return 0;
+}
+
+int MainCallback(CallbackArgs args)
+{
+  if (Closing(args))
+  {
+    Quit();
+  }
+  return 1;
+}
+
+void Update()
+{
+  context->Render();
+  Angle += 2;
+}
+
+void MainRenderer()
+{
+  context->ClearBuffers(0);
+  glLoadIdentity();
+
+  glTranslatef(0, 0, zPos - 3.5);
+  glRotatef(Angle, 1, 1, 1);
+
+  DrawQuads(
+    {
+      {-0.5, 0.5, 0},
+      {0.5, 0.5, 0},
+      {0.5, -0.5, 0},
+      {-0.5, -0.5, 0}
+    },
+    { 100, 100, 100, 255 }
+  );
+
+  if(context)
+    SwapBuffers(context->HDC());
+}
+```
+
+[Вверх](#Quick-start)
