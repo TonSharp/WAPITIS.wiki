@@ -1,1 +1,1 @@
-Welcome to the WAPITIS wiki!
+Добро пожаловать в документацию к WAPITIS!
