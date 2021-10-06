@@ -4,6 +4,7 @@
 - [UI Tutorial](#UI-Tutorial)
 - [Menu Tutorial](#Menu-Tutorial)
 - [OpengGL Inintialization](#OpenGL-Initialization)
+- [GameObject Tutorial](#GameObject-Tutorial)
 
 # Quick Start
 
@@ -727,6 +728,132 @@ void MainRenderer()
 
   if(context)
     SwapBuffers(context->HDC());
+}
+```
+
+[Вверх](#Quick-start)
+
+# GameObject Tutorial
+Класс `GameObject` предназначен для работы с каждым объектом отдельно. Вы загружаете или рисуете модель, а потом взаимодействуете с ней.
+
+## Загрузка модели
+Для начала загрузим obj модель используя встроенные возможности (**модель должна быть триангулирована, иначе корректное отображение не гарантируется**). Путь поиска моделей осуществляется относительно корня, в полной версии фреймворка вы можете видеть как располагается файл с моделью.
+
+Создадим глобальную переменную объекта:
+```c++
+GameObject* dObj;
+```
+
+Теперь в `_main_` инициализируем объект и загрузим модель:
+```c++
+dObj = new GameObject();
+dObj->LoadMesh("D.obj");
+```
+
+Немного переместим, повернем модель, а так же уменьшим модель:
+```c++
+dObj->Rotation.X = 90;
+dObj->Transform.Z = -2;
+dObj->Transform.Y = -0.5;
+dObj->ScaleObject(0.5);
+```
+
+## Отрисовка модели
+В главном отрисовщике нам необходимо вызвать единственную функцию объекта:
+
+```c++
+dObj->Draw();
+```
+
+## Поворот объекта мышью
+Привяжем курсор к окну и заблокируем его в `_main_`.
+
+```c++
+Mouse::Link(wnd);
+Mouse::LockCursor();
+Mouse::HideCursor();
+```
+
+Теперь перед отрисовкой объекта будем менять его угол, в зависимости от разницы в позиции курсора:
+
+```c++
+dObj->Rotation.Z += Mouse::GetDX();
+dObj->Rotation.X += Mouse::GetDY();
+```
+
+## Готовый Код
+
+```c++
+#pragma once
+#include "libs.hpp"
+
+wstring szMainClass = L"MainClass";
+wstring szTitle = L"Title";
+
+Window* wnd;
+GLContext* context;
+
+GameObject *dObj;
+
+int Angle;
+float zPos;
+
+int MainCallback(CallbackArgs);
+void Update();
+void MainRenderer();
+
+int _main_(MainArgs args)
+{
+    dObj = new GameObject();
+
+    wnd = new Window(szTitle, &szMainClass, args);
+    wnd->CreateCustomWindow(0, GL_WINDOW, { 10, 10 }, { 800, 600 }, NULL, NULL, NULL, MainCallback);
+
+    context = new GLContext(wnd, 0, 16, 16, MainRenderer);
+    context->AddSmooth();
+    context->AddAmbienLight({ 255, 255, 255, 255 });
+
+    UpdateCallback.push_back(Update);
+
+    Mouse::Link(wnd);
+    Mouse::LockCursor();
+    Mouse::HideCursor();
+
+    dObj->LoadMesh("D.obj");
+
+    dObj->Rotation.X = 90;
+    dObj->Transform.Z = -2;
+    dObj->Transform.Y = -0.5;
+    dObj->ScaleObject(0.5);
+
+    return 0;
+}
+
+int MainCallback(CallbackArgs args)
+{
+    if (Closing(args) || Keyboard::GetKeyDown(args, VK_ESCAPE))
+    {
+        Quit();
+    }
+
+    return 1;
+}
+
+void Update()
+{
+    context->Render();
+}
+
+void MainRenderer()
+{
+    context->ClearBuffers(0);
+
+    dObj->Rotation.Z += Mouse::GetDX();
+    dObj->Rotation.X += Mouse::GetDY();
+    dObj->Draw();
+
+    if(context)
+        SwapBuffers(context->HDC());
 }
 ```
 
