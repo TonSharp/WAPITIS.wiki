@@ -327,7 +327,7 @@ int _main_(MainArgs args)
   wnd->CreateDefaultWindow(NULL, MainCallback);
   wnd->SetBackgroundColor(RGB(100, 100, 100));
 
-  list = new ListBox(L"", *wnd, args.hInstance, false);
+  list = new ListBox(L"", wnd, args.hInstance, false);
   list->Create(BORDER, { 10, 10 }, { 500, 500 });
 }
 ```
@@ -460,7 +460,7 @@ int _main_(MainArgs args)
   wnd->CreateDefaultWindow(NULL, MainCallback);
   wnd->SetBackgroundColor(RGB(100, 100, 100));
 
-  list = new ListBox(L"", *wnd, args.hInstance, false);
+  list = new ListBox(L"", wnd, args.hInstance, false);
   list->Create(BORDER, { 10, 10 }, { 500, 500 });
 
   mainMenu = new Menu(L"Main", false, 500);
