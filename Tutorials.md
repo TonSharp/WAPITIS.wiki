@@ -830,6 +830,7 @@ int _main_(MainArgs args)
     Mouse::HideCursor();
 
     dObj->LoadMesh("D.obj");
+    dObj->LoadTexture("D.tga");
 
     dObj->Rotation.X = 90;
     dObj->Transform.Z = -2;
